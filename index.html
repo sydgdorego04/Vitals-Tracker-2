@@ -1,3 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vitals Tracker</title>
+</head>
+<body>
+  <h1>Vitals Tracker</h1>
+
+  <h2>Record vitals</h2>
+  <label>Patient name</label>
+  <input id="patient">
+
+  <label>Species</label>
+  <select id="species">
+    <option>Dog</option>
+    <option>Cat</option>
+  </select>
+
+  <br><br>
+
+  <label>Temp (°F)</label>
+  <input id="temp" type="number">
+
+  <label>Heart rate</label>
+  <input id="hr" type="number">
+
+  <label>Resp. rate</label>
+  <input id="rr" type="number">
+
+  <button onclick="addVitals()">Save</button>
+
+  <h2>Vitals log</h2>
+  <ul id="log"></ul>
+
   <script>
     // Load saved readings, or start with an empty list
     let readings = JSON.parse(localStorage.getItem("readings")) || [];
@@ -7,14 +41,23 @@
       log.innerHTML = "";
       for (let r of readings) {
         let item = document.createElement("li");
-        item.textContent = r.time + " — Temp: " + r.temp + ", HR: " + r.hr + ", RR: " + r.rr;
+        let name = r.patient || "Unknown";
+        item.textContent = r.time + " — " + name + " (" + r.species + ") — Temp: " + r.temp + ", HR: " + r.hr + ", RR: " + r.rr;
         log.appendChild(item);
       }
     }
 
     function addVitals() {
+      let patient = document.getElementById("patient").value;
+      if (patient === "") {
+        alert("Please enter a patient name.");
+        return;
+      }
+
       let reading = {
         time: new Date().toLocaleString(),
+        patient: patient,
+        species: document.getElementById("species").value,
         temp: document.getElementById("temp").value,
         hr: document.getElementById("hr").value,
         rr: document.getElementById("rr").value
@@ -23,11 +66,13 @@
       localStorage.setItem("readings", JSON.stringify(readings));
       showLog();
 
-      // Clear the boxes for the next reading
+      // Clear the vitals boxes, but keep the patient name
       document.getElementById("temp").value = "";
       document.getElementById("hr").value = "";
       document.getElementById("rr").value = "";
     }
 
     showLog();
-  </script> 
+  </script>
+</body>
+</html>
