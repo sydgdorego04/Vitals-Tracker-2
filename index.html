@@ -5,6 +5,33 @@
 </head>
 <body>
   <h1>Vitals Tracker 2</h1>
-  <p>Patient vitals for hospitalized pets.</p>
+
+  <h2>Record vitals</h2>
+  <label>Temp (°F)</label>
+  <input id="temp" type="number">
+
+  <label>Heart rate</label>
+  <input id="hr" type="number">
+
+  <label>Resp. rate</label>
+  <input id="rr" type="number">
+
+  <button onclick="addVitals()">Save</button>button>
+
+  <h2>Vitals log</h2>
+  <ul id="log"></ul>
+
+  <script>
+    function addVitals() {
+      let temp = document.getElementById("temp").value;
+      let hr = document.getElementbyId("hr").value;
+      let rr = document.getElementById("rr").value;
+      let time = new Date().toLocaleTimeString();
+
+      let item = document.creteElement("li");
+      item.textContext = time + " - Temp: " + temp + ", HR: " + hr + ", RR: " + rr;
+      document.getElementById("log").appendChild(item);
+    }
+  </script>
 </body>
 </html>
