@@ -1,37 +1,33 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Vitals Tracker 2</title>
-</head>
-<body>
-  <h1>Vitals Tracker 2</h1>
-
-  <h2>Record vitals</h2>
-  <label>Temp (°F)</label>
-  <input id="temp" type="number">
-
-  <label>Heart rate</label>
-  <input id="hr" type="number">
-
-  <label>Resp. rate</label>
-  <input id="rr" type="number">
-
-  <button onclick="addVitals()">Save</button>button>
-
-  <h2>Vitals log</h2>
-  <ul id="log"></ul>
-
   <script>
-    function addVitals() {
-      let temp = document.getElementById("temp").value;
-      let hr = document.getElementbyId("hr").value;
-      let rr = document.getElementById("rr").value;
-      let time = new Date().toLocaleTimeString();
+    // Load saved readings, or start with an empty list
+    let readings = JSON.parse(localStorage.getItem("readings")) || [];
 
-      let item = document.creteElement("li");
-      item.textContext = time + " - Temp: " + temp + ", HR: " + hr + ", RR: " + rr;
-      document.getElementById("log").appendChild(item);
+    function showLog() {
+      let log = document.getElementById("log");
+      log.innerHTML = "";
+      for (let r of readings) {
+        let item = document.createElement("li");
+        item.textContent = r.time + " — Temp: " + r.temp + ", HR: " + r.hr + ", RR: " + r.rr;
+        log.appendChild(item);
+      }
     }
-  </script>
-</body>
-</html>
+
+    function addVitals() {
+      let reading = {
+        time: new Date().toLocaleString(),
+        temp: document.getElementById("temp").value,
+        hr: document.getElementById("hr").value,
+        rr: document.getElementById("rr").value
+      };
+      readings.push(reading);
+      localStorage.setItem("readings", JSON.stringify(readings));
+      showLog();
+
+      // Clear the boxes for the next reading
+      document.getElementById("temp").value = "";
+      document.getElementById("hr").value = "";
+      document.getElementById("rr").value = "";
+    }
+
+    showLog();
+  </script> 
